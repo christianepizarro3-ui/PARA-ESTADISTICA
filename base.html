@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Reuniones PNRA</title>
+    <style>
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #2e86c1;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --virtual-color: #8e44ad;
+            --presencial-color: #16a085;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .app-description {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--light-color);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section, .meetings-section, .stats-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats-section {
+            grid-column: 1 / -1;
+        }
+        
+        .form-section h2, .meetings-section h2, .stats-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 134, 193, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .meeting-card {
+            background-color: var(--light-color);
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .meeting-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .meeting-card.virtual {
+            border-left-color: var(--virtual-color);
+        }
+        
+        .meeting-card.presencial {
+            border-left-color: var(--presencial-color);
+        }
+        
+        .meeting-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .meeting-type {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .type-virtual {
+            background-color: var(--virtual-color);
+        }
+        
+        .type-presencial {
+            background-color: var(--presencial-color);
+        }
+        
+        .meeting-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .meeting-meta span {
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .meeting-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .meeting-actions button {
+            padding: 8px 15px;
+            font-size: 0.85rem;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .search-filter input, .search-filter select {
+            flex: 1;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #7f8c8d;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            opacity: 0.5;
+        }
+        
+        .dependencies-list {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        
+        .dependencies-list li {
+            margin-bottom: 5px;
+        }
+        
+        .agreements {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        
+        .agreements h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .site-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .site-stat {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .site-stat h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .site-stat .count {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .chart-container {
+            margin-top: 20px;
+            height: 300px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .site-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Registro de Reuniones PNRA</h1>
+            <p class="app-description">Sistema oficial para el registro y seguimiento de reuniones del Programa Nacional de Reuniones Administrativas</p>
+        </header>
+        
+        <div class="dashboard">
+            <div class="stat-card">
+                <h3 id="total-meetings">0</h3>
+                <p>Total de Reuniones</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="virtual-meetings">0</h3>
+                <p>Reuniones Virtuales</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="presencial-meetings">0</h3>
+                <p>Reuniones Presenciales</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="unique-sites">0</h3>
+                <p>Sitios PNRA Únicos</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <section class="form-section">
+                <h2>Registrar Nueva Reunión</h2>
+                <form id="meeting-form">
+                    <div class="form-group">
+                        <label for="meeting-site">Sitio PNRA</label>
+                        <input type="text" id="meeting-site" placeholder="Ej: Oficina Central, Sede Regional Norte..." required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="meeting-date">Fecha</label>
+                            <input type="date" id="meeting-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="meeting-type">Tipo de reunión</label>
+                            <select id="meeting-type" required>
+                                <option value="">Seleccione...</option>
+                                <option value="virtual">Virtual</option>
+                                <option value="presencial">Presencial</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meeting-dependencies">Dependencias participantes</label>
+                        <textarea id="meeting-dependencies" placeholder="Lista de dependencias participantes, una por línea" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meeting-agreements">Acuerdos generados</label>
+                        <textarea id="meeting-agreements" placeholder="Detalle los acuerdos alcanzados en la reunión" required></textarea>
+                    </div>
+                    
+                    <div class="actions">
+                        <button type="submit" class="btn btn-success">Guardar Reunión</button>
+                        <button type="button" id="clear-form" class="btn">Limpiar Formulario</button>
+                    </div>
+                </form>
+            </section>
+            
+            <section class="meetings-section">
+                <h2>Reuniones Registradas</h2>
+                
+                <div class="search-filter">
+                    <input type="text" id="search-meetings" placeholder="Buscar por sitio PNRA o dependencias...">
+                    <select id="filter-type">
+                        <option value="all">Todos los tipos</option>
+                        <option value="virtual">Virtual</option>
+                        <option value="presencial">Presencial</option>
+                    </select>
+                    <select id="filter-site">
+                        <option value="all">Todos los sitios</option>
+                    </select>
+                </div>
+                
+                <div id="meetings-list">
+                    <!-- Las reuniones se mostrarán aquí dinámicamente -->
+                    <div class="empty-state">
+                        <i>📋</i>
+                        <h3>No hay reuniones registradas</h3>
+                        <p>Comienza agregando tu primera reunión usando el formulario.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <section class="stats-section">
+            <h2>Estadísticas por Sitio PNRA</h2>
+            <div class="site-stats" id="site-stats">
+                <!-- Las estadísticas por sitio se mostrarán aquí -->
+                <div class="empty-state">
+                    <i>📊</i>
+                    <h3>No hay datos para mostrar</h3>
+                    <p>Registra algunas reuniones para ver las estadísticas por sitio.</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="siteChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Referencias a elementos del DOM
+            const meetingForm = document.getElementById('meeting-form');
+            const meetingsList = document.getElementById('meetings-list');
+            const clearFormBtn = document.getElementById('clear-form');
+            const searchInput = document.getElementById('search-meetings');
+            const filterType = document.getElementById('filter-type');
+            const filterSite = document.getElementById('filter-site');
+            const totalMeetingsEl = document.getElementById('total-meetings');
+            const virtualMeetingsEl = document.getElementById('virtual-meetings');
+            const presencialMeetingsEl = document.getElementById('presencial-meetings');
+            const uniqueSitesEl = document.getElementById('unique-sites');
+            const siteStatsEl = document.getElementById('site-stats');
+            
+            // Array para almacenar las reuniones
+            let meetings = JSON.parse(localStorage.getItem('pnra-meetings')) || [];
+            
+            // Configurar fecha mínima como hoy
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('meeting-date').min = today;
+            
+            // Inicializar gráfico
+            const siteChartCtx = document.getElementById('siteChart').getContext('2d');
+            let siteChart = null;
+            
+            // Función para guardar reuniones en localStorage
+            function saveMeetings() {
+                localStorage.setItem('pnra-meetings', JSON.stringify(meetings));
+                updateStats();
+                updateSiteFilter();
+                updateSiteStats();
+            }
+            
+            // Función para actualizar estadísticas generales
+            function updateStats() {
+                totalMeetingsEl.textContent = meetings.length;
+                
+                const virtualCount = meetings.filter(m => m.type === 'virtual').length;
+                const presencialCount = meetings.filter(m => m.type === 'presencial').length;
+                
+                virtualMeetingsEl.textContent = virtualCount;
+                presencialMeetingsEl.textContent = presencialCount;
+                
+                // Contar sitios únicos
+                const uniqueSites = [...new Set(meetings.map(m => m.site))];
+                uniqueSitesEl.textContent = uniqueSites.length;
+            }
+            
+            // Función para actualizar el filtro de sitios
+            function updateSiteFilter() {
+                const uniqueSites = [...new Set(meetings.map(m => m.site))];
+                
+                // Guardar el valor actual seleccionado
+                const currentValue = filterSite.value;
+                
+                // Limpiar opciones existentes (excepto "Todos los sitios")
+                filterSite.innerHTML = '<option value="all">Todos los sitios</option>';
+                
+                // Agregar opciones para cada sitio único
+                uniqueSites.forEach(site => {
+                    const option = document.createElement('option');
+                    option.value = site;
+                    option.textContent = site;
+                    filterSite.appendChild(option);
+                });
+                
+                // Restaurar la selección anterior si todavía existe
+                if (currentValue && uniqueSites.includes(currentValue)) {
+                    filterSite.value = currentValue;
+                }
+            }
+            
+            // Función para actualizar estadísticas por sitio
+            function updateSiteStats() {
+                if (meetings.length === 0) {
+                    siteStatsEl.innerHTML = `
+                        <div class="empty-state">
+                            <i>📊</i>
+                            <h3>No hay datos para mostrar</h3>
+                            <p>Registra algunas reuniones para ver las estadísticas por sitio.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Calcular reuniones por sitio
+                const siteCounts = {};
+                meetings.forEach(meeting => {
+                    if (!siteCounts[meeting.site]) {
+                        siteCounts[meeting.site] = 0;
+                    }
+                    siteCounts[meeting.site]++;
+                });
+                
+                // Ordenar sitios por cantidad de reuniones (descendente)
+                const sortedSites = Object.entries(siteCounts)
+                    .sort((a, b) => b[1] - a[1]);
+                
+                // Generar HTML para las estadísticas por sitio
+                siteStatsEl.innerHTML = sortedSites.map(([site, count]) => `
+                    <div class="site-stat">
+                        <h4>${site}</h4>
+                        <div class="count">${count}</div>
+                        <p>reuniones</p>
+                    </div>
+                `).join('');
+                
+                // Actualizar gráfico
+                updateSiteChart(sortedSites);
+            }
+            
+            // Función para actualizar el gráfico de sitios
+            function updateSiteChart(siteData) {
+                if (siteChart) {
+                    siteChart.destroy();
+                }
+                
+                const labels = siteData.map(([site]) => site);
+                const data = siteData.map(([, count]) => count);
+                
+                // Colores para el gráfico
+                const backgroundColors = [
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(255, 159, 64, 0.7)',
+                    'rgba(153, 102, 255, 0.7)',
+                    'rgba(255, 205, 86, 0.7)',
+                    'rgba(201, 203, 207, 0.7)'
+                ];
+                
+                siteChart = new Chart(siteChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Reuniones por Sitio PNRA',
+                            data: data,
+                            backgroundColor: backgroundColors,
+                            borderColor: backgroundColors.map(color => color.replace('0.7', '1')),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            title: {
+                                display: true,
+                                text: 'Distribución de Reuniones por Sitio PNRA'
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Función para mostrar reuniones
+            function displayMeetings(filteredMeetings = null) {
+                const meetingsToDisplay = filteredMeetings || meetings;
+                
+                if (meetingsToDisplay.length === 0) {
+                    meetingsList.innerHTML = `
+                        <div class="empty-state">
+                            <i>📋</i>
+                            <h3>No hay reuniones registradas</h3>
+                            <p>Comienza agregando tu primera reunión usando el formulario.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                meetingsList.innerHTML = '';
+                
+                // Ordenar reuniones por fecha (más recientes primero)
+                const sortedMeetings = [...meetingsToDisplay].sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                sortedMeetings.forEach((meeting, index) => {
+                    const meetingElement = document.createElement('div');
+                    meetingElement.className = `meeting-card ${meeting.type}`;
+                    
+                    // Formatear fecha
+                    const dateObj = new Date(meeting.date);
+                    const formattedDate = dateObj.toLocaleDateString('es-ES', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    
+                    // Procesar dependencias (convertir texto en lista)
+                    const dependenciesList = meeting.dependencies.split('\n')
+                        .filter(dep => dep.trim() !== '')
+                        .map(dep => `<li>${dep.trim()}</li>`)
+                        .join('');
+                    
+                    meetingElement.innerHTML = `
+                        <h3>
+                            ${meeting.site}
+                            <span class="meeting-type ${meeting.type === 'virtual' ? 'type-virtual' : 'type-presencial'}">
+                                ${meeting.type === 'virtual' ? 'Virtual' : 'Presencial'}
+                            </span>
+                        </h3>
+                        <div class="meeting-meta">
+                            <span>📅 ${formattedDate}</span>
+                        </div>
+                        <div>
+                            <strong>Dependencias participantes:</strong>
+                            <ul class="dependencies-list">
+                                ${dependenciesList}
+                            </ul>
+                        </div>
+                        <div class="agreements">
+                            <h4>Acuerdos generados:</h4>
+                            <p>${meeting.agreements}</p>
+                        </div>
+                        <div class="meeting-actions">
+                            <button class="btn" onclick="editMeeting(${meeting.id})">Editar</button>
+                            <button class="btn btn-danger" onclick="deleteMeeting(${meeting.id})">Eliminar</button>
+                        </div>
+                    `;
+                    
+                    meetingsList.appendChild(meetingElement);
+                });
+            }
+            
+            // Función para agregar o editar reunión
+            meetingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const site = document.getElementById('meeting-site').value;
+                const date = document.getElementById('meeting-date').value;
+                const type = document.getElementById('meeting-type').value;
+                const dependencies = document.getElementById('meeting-dependencies').value;
+                const agreements = document.getElementById('meeting-agreements').value;
+                
+                const meetingData = {
+                    id: Date.now(), // ID único basado en timestamp
+                    site,
+                    date,
+                    type,
+                    dependencies,
+                    agreements
+                };
+                
+                // Verificar si estamos editando una reunión existente
+                const editId = meetingForm.getAttribute('data-edit-id');
+                
+                if (editId !== null) {
+                    // Actualizar reunión existente
+                    const index = meetings.findIndex(m => m.id == editId);
+                    if (index !== -1) {
+                        meetings[index] = meetingData;
+                    }
+                    meetingForm.removeAttribute('data-edit-id');
+                } else {
+                    // Agregar nueva reunión
+                    meetings.push(meetingData);
+                }
+                
+                saveMeetings();
+                displayMeetings();
+                meetingForm.reset();
+                
+                // Restablecer fecha mínima
+                document.getElementById('meeting-date').min = today;
+            });
+            
+            // Función para limpiar el formulario
+            clearFormBtn.addEventListener('click', function() {
+                meetingForm.reset();
+                meetingForm.removeAttribute('data-edit-id');
+                
+                // Restablecer fecha mínima
+                document.getElementById('meeting-date').min = today;
+            });
+            
+            // Función para eliminar reunión
+            window.deleteMeeting = function(id) {
+                if (confirm('¿Estás seguro de que quieres eliminar esta reunión?')) {
+                    meetings = meetings.filter(m => m.id !== id);
+                    saveMeetings();
+                    displayMeetings();
+                }
+            };
+            
+            // Función para editar reunión
+            window.editMeeting = function(id) {
+                const meeting = meetings.find(m => m.id === id);
+                
+                if (meeting) {
+                    document.getElementById('meeting-site').value = meeting.site;
+                    document.getElementById('meeting-date').value = meeting.date;
+                    document.getElementById('meeting-type').value = meeting.type;
+                    document.getElementById('meeting-dependencies').value = meeting.dependencies;
+                    document.getElementById('meeting-agreements').value = meeting.agreements;
+                    
+                    meetingForm.setAttribute('data-edit-id', id);
+                    
+                    // Desplazarse al formulario
+                    document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+            
+            // Función para buscar y filtrar reuniones
+            function filterMeetings() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const typeFilter = filterType.value;
+                const siteFilter = filterSite.value;
+                
+                const filteredMeetings = meetings.filter(meeting => {
+                    const matchesSearch = meeting.site.toLowerCase().includes(searchTerm) || 
+                                         meeting.dependencies.toLowerCase().includes(searchTerm);
+                    
+                    const matchesType = typeFilter === 'all' || meeting.type === typeFilter;
+                    
+                    const matchesSite = siteFilter === 'all' || meeting.site === siteFilter;
+                    
+                    return matchesSearch && matchesType && matchesSite;
+                });
+                
+                displayMeetings(filteredMeetings);
+            }
+            
+            searchInput.addEventListener('input', filterMeetings);
+            filterType.addEventListener('change', filterMeetings);
+            filterSite.addEventListener('change', filterMeetings);
+            
+            // Mostrar reuniones al cargar la página
+            displayMeetings();
+            updateStats();
+            updateSiteFilter();
+            updateSiteStats();
+        });
+    </script>
+</body>
+</html>
